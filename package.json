@@ -12,6 +12,7 @@
   "dependencies": {
     "@hono/node-server": "^2.1.13",
     "@tailwindcss/vite": "^4.3.5",
+    "bcryptjs": "^3.0.3",
     "better-sqlite3": "^13.2.0",
     "hono": "^5.0.3",
     "lucide-react": "^1.94.0",
@@ -20,6 +21,7 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
