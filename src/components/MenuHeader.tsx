@@ -1,12 +1,12 @@
 import { ShoppingBag } from "lucide-react";
-import { TABLE_LABEL } from "../data/menu";
 
 interface MenuHeaderProps {
+  shopName: string;
   cartCount: number;
   onOpenCart: () => void;
 }
 
-export function MenuHeader({ cartCount, onOpenCart }: MenuHeaderProps) {
+export function MenuHeader({ shopName, cartCount, onOpenCart }: MenuHeaderProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-gutter-sm px-page-margin md:px-gutter-xl">
@@ -50,8 +50,8 @@ export function MenuHeader({ cartCount, onOpenCart }: MenuHeaderProps) {
             </svg>
           </div>
           <div className="min-w-0">
-            <p className="font-title text-title-md leading-tight text-light-on-surface">
-              Kesar Kitchen
+            <p className="truncate font-title text-title-md leading-tight text-light-on-surface">
+              {shopName}
             </p>
             <div className="mt-0.5 flex items-center gap-gutter-xs">
               <span
@@ -59,7 +59,7 @@ export function MenuHeader({ cartCount, onOpenCart }: MenuHeaderProps) {
                 aria-hidden="true"
               />
               <span className="font-mono text-mono-sm text-light-on-surface-variant">
-                {TABLE_LABEL}
+                Self-order menu
               </span>
             </div>
           </div>

@@ -3,9 +3,15 @@ import path from "node:path";
 import fs from "node:fs";
 
 const dataDirectory = path.join(process.cwd(), "server", "data");
-fs.mkdirSync(dataDirectory, { recursive: true });
-
-const databasePath = path.join(dataDirectory, "restaurant.db");
+const defaultDatabasePath = path.join(dataDirectory, "restaurant.db");
+const databasePath = process.env.DATABASE_PATH
+  ? path.resolve(process.env.DATABASE_PATH)
+  : defaultDatabasePath;
+if (!process.env.DATABASE_PATH) {
+  fs.mkdirSync(dataDirectory, { recursive: true });
+} else {
+  fs.mkdirSync(path.dirname(databasePath), { recursive: true });
+}
 const db = new Database(databasePath);
 
 db.pragma("journal_mode = WAL");

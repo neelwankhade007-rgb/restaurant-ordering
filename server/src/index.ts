@@ -1,8 +1,26 @@
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import db from "./database";
+import adminAuthRoutes from "./routes/adminAuth";
+import adminMenuRoutes from "./routes/adminMenu";
+import adminOrdersRoutes from "./routes/adminOrders";
+import adminReportsRoutes from "./routes/adminReports";
+import adminSettingsRoutes from "./routes/adminSettings";
+import menuRoutes from "./routes/menu";
+import ordersRoutes from "./routes/orders";
 
 const app = new Hono();
+
+// Public customer APIs
+app.route("/api/menu", menuRoutes);
+app.route("/api/orders", ordersRoutes);
+
+// Admin APIs
+app.route("/api/admin", adminAuthRoutes);
+app.route("/api/admin", adminReportsRoutes);
+app.route("/api/admin/orders", adminOrdersRoutes);
+app.route("/api/admin/menu", adminMenuRoutes);
+app.route("/api/admin/settings", adminSettingsRoutes);
 
 app.get("/", (c) => {
   return c.json({

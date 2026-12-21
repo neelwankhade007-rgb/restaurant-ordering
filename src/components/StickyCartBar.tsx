@@ -1,14 +1,15 @@
 import { ArrowRight } from "lucide-react";
+import { formatRupees } from "../api/menu";
 
 interface StickyCartBarProps {
   itemCount: number;
-  subtotal: number;
+  subtotalMinor: number;
   onOpenCart: () => void;
 }
 
 export function StickyCartBar({
   itemCount,
-  subtotal,
+  subtotalMinor,
   onOpenCart,
 }: StickyCartBarProps) {
   if (itemCount === 0) return null;
@@ -22,7 +23,7 @@ export function StickyCartBar({
               {itemCount === 1 ? "1 item added" : `${itemCount} items added`}
             </span>
             <span className="font-title text-title-md tabular-nums">
-              ₹{subtotal} subtotal
+              {formatRupees(subtotalMinor)} total
             </span>
           </div>
           <button

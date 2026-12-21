@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+AGENTS.md
+PROJECT_STATUS.md
+
+# Local SQLite database
+server/data/
