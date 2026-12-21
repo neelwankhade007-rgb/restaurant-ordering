@@ -269,10 +269,6 @@ adminOrdersRoutes.get("/pending-lines", (c) => {
      ORDER BY id ASC`
   );
 
-  const pendingLinesCount = db
-    .prepare<[], { n: number }>("SELECT COUNT(*) AS n FROM open_pending_lines")
-    .get()?.n ?? 0;
-
   const orders = openOrders
     .map((order) => ({
       ...order,
@@ -280,6 +276,12 @@ adminOrdersRoutes.get("/pending-lines", (c) => {
       items: itemsStmt.all(order.id),
     }))
     .filter((order) => order.items.length > 0);
+
+  const pendingLinesCount = orders.reduce(
+    (sum, order) =>
+      sum + order.items.filter((item) => item.line_status === "PENDING").length,
+    0
+  );
 
   return c.json({
     pending_lines_count: pendingLinesCount,
