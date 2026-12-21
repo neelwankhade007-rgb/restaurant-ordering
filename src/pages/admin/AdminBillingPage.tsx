@@ -49,6 +49,20 @@ export function AdminBillingPage() {
 
   const syncOrder = (order: AdminOrderDetail) => {
     setActiveOrder(order);
+    setOpenOrders((prev) =>
+      prev.map((o) =>
+        o.id === order.id
+          ? {
+              ...o,
+              total_minor: order.total_minor,
+              paid_minor: order.paid_minor,
+              balance_minor: order.balance_minor,
+              is_parcel: order.is_parcel,
+              bill_status: order.bill_status,
+            }
+          : o
+      )
+    );
     setPayAmountRupees(order.balance_minor > 0 ? String(order.balance_minor / 100) : "");
   };
 
